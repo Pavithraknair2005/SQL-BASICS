@@ -1,0 +1,22 @@
+CREATE TABLE student( student_id int primary key, name varchar(50), age int, course varchar(50));
+INSERT INTO student VALUES(1, 'ARUN', 17, 'CS'),(2, 'AKHILA', 18, 'EC'),(3, 'VISHNU', 18, 'CIVIL');
+SELECT* FROM student;
+SELECT name FROM student WHERE age = 18;
+INSERT INTO student VALUES(4, 'DIYA', 19, 'CS'),(5, 'MANU', 18, 'CIVIL');
+SELECT* FROM student;
+SELECT* FROM student ORDER BY age DESC;
+SELECT* FROM student LIMIT 2;
+UPDATE student SET age=21 WHERE student_id=1;
+select * FROM student;
+DELETE FROM student WHERE student_id=5;
+ALTER TABLE student ADD dept varchar(50);
+UPDATE student SET dept= 'CSE' WHERE student_id=1;
+UPDATE student SET dept = 'EC' WHERE student_id=2;
+UPDATE student SET dept='CV' WHERE student_id=3;
+UPDATE student SET dept= 'CSE' WHERE student_id=4;
+SELECT * FROM student;
+ALTER TABLE student RENAME dept to department;
+SELECT * FROM student;
+SELECT course, count(course) FROM student GROUP BY course;
+SELECT course, count(course) FROM student GROUP BY course HAVING count(*) >1;
+
